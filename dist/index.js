@@ -1,5 +1,5 @@
-"use strict";var i=function(r,e){return function(){try{return e||r((e={exports:{}}).exports,e),e.exports}catch(u){throw (e=0, u)}};};var s=i(function(c,t){
-var a=require('@stdlib/utils-json-pointer-resolve/dist');function n(r,e){return a(r,e).value}t.exports=n
-});var o=s();module.exports=o;
+"use strict";var q=function(i,a){return function(){try{return a||i((a={exports:{}}).exports,a),a.exports}catch(r){throw (a=0, r)}};};var l=q(function(m,f){
+var u=require('@stdlib/assert-is-array/dist'),o=require('@stdlib/assert-is-plain-object/dist'),g=require('@stdlib/assert-has-own-property/dist'),v=require('@stdlib/error-tools-fmtprodmsg/dist'),h=require('@stdlib/utils-json-pointer-parse/dist'),k=require('@stdlib/utils-json-pointer-base-assert-is-safe-token/dist'),p=require('@stdlib/utils-json-pointer-base-resolve-token/dist');function w(i,a){var r,n,t,s,e;if(!o(i)&&!u(i))throw new TypeError(v("invalid argument. First argument must be an object or an array. Value: `%s`.",i));for(n=h(a),e=0;e<n.length;e++)if(!k(n[e]))throw new Error(v("invalid argument. Pointer contains an unsafe token. Value: `%s`.",n[e]));for(r=i,e=0;e<n.length;e++)if(t=n[e],u(r)){if(s=p(r,t),s>=r.length)return;r=r[s]}else if(o(r)){if(!g(r,t))return;r=r[t]}else return;return r}f.exports=w
+});var c=l();module.exports=c;
 /** @license Apache-2.0 */
 //# sourceMappingURL=index.js.map

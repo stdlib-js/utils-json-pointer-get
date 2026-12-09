@@ -82,6 +82,9 @@ out = get( obj, '/foo' );
 
 out = get( obj, '' );
 // returns { 'foo': 'bar' }
+
+out = get( obj, '/missing' );
+// returns undefined
 ```
 
 </section>
@@ -93,7 +96,9 @@ out = get( obj, '' );
 ## Notes
 
 -   Per [RFC 6901][rfc-6901], an empty string refers to the root of the document.
--   This function is a convenience wrapper around [`@stdlib/utils-json-pointer/resolve`][@stdlib/utils/json-pointer/resolve] that returns the resolved `value`.
+-   If a pointer references a nonexistent location in the document, the function returns `undefined`.
+-   The `-` token on an array references the position after the last element (i.e., a nonexistent element), and, thus, the function returns `undefined`.
+-   `__proto__`, `constructor`, and `prototype` tokens are rejected to prevent prototype pollution.
 
 </section>
 
@@ -132,6 +137,9 @@ out = get( doc, '/m~0n' );
 
 out = get( doc, '' );
 // returns { 'foo': [ 'bar', 'baz' ], '': 0, 'a/b': 1, 'm~n': 8 }
+
+out = get( doc, '/missing' );
+// returns undefined
 ```
 
 </section>
@@ -233,8 +241,6 @@ Copyright &copy; 2016-2026. The Stdlib [Authors][stdlib-authors].
 [json-pointer]: https://datatracker.ietf.org/doc/html/rfc6901
 
 [rfc-6901]: https://datatracker.ietf.org/doc/html/rfc6901
-
-[@stdlib/utils/json-pointer/resolve]: https://github.com/stdlib-js/utils-json-pointer-resolve
 
 </section>
 
